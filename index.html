@@ -11,6 +11,8 @@
 <meta name="apple-mobile-web-app-title" content="Salon-Manager">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#f5ede1;color:#9a7741}
 body{display:grid;place-items:center;font:500 12px/1 system-ui,sans-serif;letter-spacing:.4em;text-transform:uppercase}
@@ -22,6 +24,7 @@ body{display:grid;place-items:center;font:500 12px/1 system-ui,sans-serif;letter
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbzynSvHX9qIL582pKsN4Hat-Ks-KnoSeWj7bEWV_w0-Y5riZ_KYVKSYF5H5-fV-UaoC/exec';
   var CACHE = 'salonlager_html';
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {} }
   var key = '';
   try { key = new URLSearchParams(location.search).get('k') || ''; } catch (e) {}
   function show(html) {
