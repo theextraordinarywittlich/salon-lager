@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Extraordinary · Salon-Lager</title>
+<meta name="theme-color" content="#140d0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Salon-Lager">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#140d0f;color:#c9a56a}
+body{display:grid;place-items:center;font:500 12px/1 system-ui,sans-serif;letter-spacing:.4em;text-transform:uppercase}
+@media (prefers-color-scheme: light){html,body{background:#faf6f4;color:#8a6a3b}}
+</style>
+</head>
+<body>
+<p id="m">Salon-Lager</p>
+<script>
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbzynSvHX9qIL582pKsN4Hat-Ks-KnoSeWj7bEWV_w0-Y5riZ_KYVKSYF5H5-fV-UaoC/exec';
+  var CACHE = 'salonlager_html';
+  var key = '';
+  try { key = new URLSearchParams(location.search).get('k') || ''; } catch (e) {}
+  function show(html) {
+    document.open(); document.write(html); document.close();
+    // Zugangsschlüssel in der Adresse behalten, damit „Zum Home-Bildschirm“ ihn mitnimmt
+    if (key) {
+      var keep = function () { try { if (location.search.indexOf('k=') < 0) history.replaceState(null, '', location.pathname + '?k=' + encodeURIComponent(key)); } catch (e) {} };
+      keep(); setTimeout(keep, 0); setTimeout(keep, 400); setTimeout(keep, 1500);
+    }
+  }
+  var cached = null;
+  try { cached = localStorage.getItem(CACHE); } catch (e) {}
+  var fresh = fetch(EXEC + '?file=app', { credentials: 'omit', cache: 'no-store' })
+    .then(function (r) { return r.text(); })
+    .then(function (html) {
+      if (!/^\s*<!DOCTYPE html>/i.test(html)) throw new Error('Antwort ungültig');
+      try { localStorage.setItem(CACHE, html); } catch (e) {}
+      return html;
+    });
+  if (cached) { show(cached); fresh.catch(function () {}); }
+  else {
+    fresh.then(show).catch(function () {
+      document.getElementById('m').textContent = 'Keine Verbindung – bitte neu laden';
+    });
+  }
+})();
+</script>
+</body>
+</html>
