@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#8a6a3b"/>
+      <stop offset=".5" stop-color="#f0dcae"/>
+      <stop offset="1" stop-color="#8a6a3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#140d0f"/>
+  <g fill="url(#g)" font-family="Cormorant Garamond, Garamond, Georgia, serif" text-anchor="middle">
+    <text x="256" y="238" font-size="84" letter-spacing="4">THE</text>
+    <text x="256" y="304" font-size="42" letter-spacing="2">EXTRAORDINARY</text>
+  </g>
+  <rect x="136" y="334" width="240" height="2" fill="#a07c45"/>
+</svg>
