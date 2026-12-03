@@ -1,9 +1,9 @@
 {
-  "name": "The Extraordinary · Salon-Lager",
-  "short_name": "Salon-Lager",
+  "name": "The Extraordinary · Salon-Manager",
+  "short_name": "Salon-Manager",
   "display": "standalone",
-  "background_color": "#140d0f",
-  "theme_color": "#140d0f",
+  "background_color": "#f5ede1",
+  "theme_color": "#f5ede1",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
