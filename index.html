@@ -42,14 +42,15 @@ body{display:grid;place-items:center;font:500 12px/1 system-ui,sans-serif;letter
       try { localStorage.setItem(CACHE, html); } catch (e) {}
       return html;
     });
-  // Immer zuerst die aktuelle Version holen; nur bei langsamer/fehlender Verbindung die gespeicherte zeigen
+  // Bei jedem Öffnen immer die aktuelle Version laden
   var done = false;
   function once(html) { if (done) return; done = true; show(html); }
   fresh.then(once).catch(function () {
     if (cached) once(cached);
     else if (!done) document.getElementById('m').textContent = 'Keine Verbindung – bitte neu laden';
   });
-  if (cached) setTimeout(function () { once(cached); }, 4000);
+  // Nur wenn Google gar nicht antwortet (kein Netz), nach 15 s die gespeicherte Version zeigen
+  if (cached) setTimeout(function () { once(cached); }, 15000);
 })();
 </script>
 </body>
