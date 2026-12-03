@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Extraordinary · Salon-Lager</title>
-<meta name="theme-color" content="#140d0f">
+<meta name="theme-color" content="#f5ede1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,9 +12,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#140d0f;color:#c9a56a}
+html,body{margin:0;height:100%;overflow:hidden;background:#f5ede1;color:#9a7741}
 body{display:grid;place-items:center;font:500 12px/1 system-ui,sans-serif;letter-spacing:.4em;text-transform:uppercase}
-@media (prefers-color-scheme: light){html,body{background:#faf6f4;color:#8a6a3b}}
 </style>
 </head>
 <body>
@@ -26,6 +25,7 @@ body{display:grid;place-items:center;font:500 12px/1 system-ui,sans-serif;letter
   var key = '';
   try { key = new URLSearchParams(location.search).get('k') || ''; } catch (e) {}
   function show(html) {
+    var m = document.getElementById('m'); if (m && m.parentNode) m.parentNode.removeChild(m);
     document.open(); document.write(html); document.close();
     // Zugangsschlüssel in der Adresse behalten, damit „Zum Home-Bildschirm“ ihn mitnimmt
     if (key) {
