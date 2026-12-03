@@ -42,12 +42,14 @@ body{display:grid;place-items:center;font:500 12px/1 system-ui,sans-serif;letter
       try { localStorage.setItem(CACHE, html); } catch (e) {}
       return html;
     });
-  if (cached) { show(cached); fresh.catch(function () {}); }
-  else {
-    fresh.then(show).catch(function () {
-      document.getElementById('m').textContent = 'Keine Verbindung – bitte neu laden';
-    });
-  }
+  // Immer zuerst die aktuelle Version holen; nur bei langsamer/fehlender Verbindung die gespeicherte zeigen
+  var done = false;
+  function once(html) { if (done) return; done = true; show(html); }
+  fresh.then(once).catch(function () {
+    if (cached) once(cached);
+    else if (!done) document.getElementById('m').textContent = 'Keine Verbindung – bitte neu laden';
+  });
+  if (cached) setTimeout(function () { once(cached); }, 4000);
 })();
 </script>
 </body>
